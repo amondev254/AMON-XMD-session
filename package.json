@@ -1,0 +1,26 @@
+{
+  "name": "AMON-XMD",
+  "main": "./index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "author": "Amon",
+  "license": "MIT",
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.0.2",
+    "body-parser": "*",
+    "dotenv": "*",
+    "express": "*",
+    "amon_btn": "*",
+    "mongoose": "*",
+    "path": "*",
+    "pg": "*",
+    "pino": "*",
+    "qrcode": "*"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
