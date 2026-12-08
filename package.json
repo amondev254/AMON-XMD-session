@@ -13,7 +13,7 @@
     "body-parser": "*",
     "dotenv": "*",
     "express": "*",
-    "amon_btn": "*",
+    "amon_btn": "^1.0.0",
     "mongoose": "*",
     "path": "*",
     "pg": "*",
