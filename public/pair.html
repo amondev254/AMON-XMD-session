@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <title>AMON-XMD | Pair Code Login</title>
-  <meta name="theme-color" content="#0a0e1a">
+  <meta name="theme-color" content="#020d08">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -13,16 +13,19 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg-primary:   #0a0e1a; /* Deep Dark Green */
-      --bg-secondary: #0f1424; /* Darker Green */
-      --bg-panel:     #141a2e; /* Panel Green */
-      --green:        #6366f1; /* Main Brand Green */
-      --green-light:  #818cf8; /* Lighter Green */
-      --green-dark:   #312e81;
-      --text-primary: #e9edef;
-      --text-secondary: #8696a0;
-      --border:       rgba(148,163,184,0.15);
-      --border-green: rgba(99,102,241,0.35);
+      --bg-primary:   #020d08;
+      --bg-secondary: #051a10;
+      --bg-panel:     #07221a;
+      --bg-input:     #07221a;
+      --green:        #00e676;
+      --green-light:  #69f0ae;
+      --green-dark:   #006b3c;
+      --text-primary: #e8f5e9;
+      --text-secondary: #81c784;
+      --border:       rgba(0,230,118,0.18);
+      --border-green: rgba(0,230,118,0.4);
+      --teal:         #00e5ff;
+      --mono: 'JetBrains Mono', monospace;
     }
 
     body {
@@ -41,60 +44,64 @@
     body::before {
       content: '';
       position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236366f1' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-image:
+        linear-gradient(rgba(0,230,118,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,230,118,0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
       pointer-events: none; z-index: 0;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
     }
+    canvas#techBg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 
-    .blob { position: fixed; border-radius: 50%; filter: blur(110px); pointer-events: none; z-index: 0; }
-    @keyframes floaty { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(25px,-20px) scale(1.05);} }
+    .mono { font-family: var(--mono); }
 
-    .mono { font-family: 'JetBrains Mono', monospace; }
-
-    .nav-bar { background: rgba(10,14,26,0.92); border-bottom: 1px solid var(--border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
-    .nav-link { color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.18s; position: relative; padding-bottom: 2px; }
-    .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--green); border-radius:2px; transition:width 0.22s; }
-    .nav-link:hover { color: var(--green-light); }
+    .nav-bar { background: rgba(2,13,8,0.85); border-bottom: 1px solid var(--border); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .nav-link { color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.18s; position: relative; padding-bottom: 2px; font-family: var(--mono); }
+    .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--green); border-radius:2px; transition:width 0.22s; box-shadow:0 0 8px var(--green); }
+    .nav-link:hover { color: var(--green-light); text-shadow:0 0 8px var(--green); }
     .nav-link:hover::after { width: 100%; }
 
-    .sidebar-link { display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:10px; color:var(--text-secondary); text-decoration:none; font-size:0.875rem; font-weight:500; transition:background 0.18s,color 0.18s,transform 0.18s; border:1px solid transparent; }
-    .sidebar-link:hover { background:rgba(99,102,241,0.1); border-color:var(--border-green); color:var(--green-light); transform:translateX(4px); }
+    .sidebar-link { display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:8px; color:var(--text-secondary); text-decoration:none; font-size:0.875rem; font-weight:500; transition:background 0.18s,color 0.18s,transform 0.18s; border:1px solid transparent; font-family:var(--mono); }
+    .sidebar-link:hover { background:rgba(0,230,118,0.1); border-color:var(--border-green); color:var(--green-light); transform:translateX(4px); text-shadow:0 0 6px var(--green); }
     .sidebar-link i { width:18px; text-align:center; }
     #sidebar { transition:transform 0.3s cubic-bezier(0.4,0,0.2,1); }
     #sidebarOverlay { transition:opacity 0.3s ease; }
 
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; border-radius:12px; font-weight:600; font-size:0.875rem; font-family:'Inter',sans-serif; cursor:pointer; border:none; text-decoration:none; transition:transform 0.18s,box-shadow 0.18s; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; border-radius:6px; font-weight:700; font-size:0.875rem; font-family:var(--mono); cursor:pointer; border:1px solid var(--border-green); text-decoration:none; transition:transform 0.18s,box-shadow 0.18s; text-transform:uppercase; letter-spacing:0.05em; }
     .btn:active { transform:scale(0.97) !important; }
-    .btn-primary { background:var(--green); color:#fff; box-shadow:0 4px 20px rgba(99,102,241,0.3); }
-    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 8px 30px rgba(99,102,241,0.45); filter:brightness(1.05); }
+    .btn-primary { background:linear-gradient(135deg,#00c853,#00e676); color:#020d08; box-shadow:0 0 20px rgba(0,230,118,0.4); }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 0 30px rgba(0,230,118,0.6); filter:brightness(1.1); }
     .btn-primary:disabled { opacity:0.5; cursor:not-allowed; transform:none !important; box-shadow:none !important; }
     .btn-ghost { background:var(--bg-panel); border:1px solid var(--border-green); color:var(--green-light); }
-    .btn-ghost:hover { transform:translateY(-2px); background:rgba(99,102,241,0.15); }
+    .btn-ghost:hover { transform:translateY(-2px); background:rgba(0,230,118,0.15); box-shadow:0 0 14px rgba(0,230,118,0.3); }
 
     .icon-anim { display:inline-flex; align-items:center; justify-content:center; transition:transform 0.28s cubic-bezier(0.34,1.56,0.64,1); }
     .btn:hover .icon-anim { transform:scale(1.2) rotate(-8deg); }
 
     .social-icon { width:34px; height:34px; border-radius:8px; background:var(--bg-panel); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text-secondary); font-size:0.85rem; text-decoration:none; transition:background 0.2s,color 0.2s,transform 0.2s,border-color 0.2s; }
-    .social-icon:hover { background:rgba(99,102,241,0.15); color:var(--green-light); border-color:var(--border-green); transform:translateY(-3px); }
+    .social-icon:hover { background:rgba(0,230,118,0.15); color:var(--green-light); border-color:var(--border-green); transform:translateY(-3px); box-shadow:0 0 12px rgba(0,230,118,0.3); }
 
-    .divider { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); }
+    .divider { height:1px; background:linear-gradient(90deg,transparent,var(--border-green),transparent); box-shadow:0 0 6px rgba(0,230,118,0.3); }
 
     .card {
-      background: var(--bg-secondary);
+      background: rgba(5,26,16,0.6);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+      border-radius: 12px;
+      box-shadow: 0 0 40px rgba(0,230,118,0.12);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     }
 
     .input-field {
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      color: var(--text-primary); border-radius: 10px;
+      color: var(--text-primary); border-radius: 8px;
       font-size: 0.875rem; font-family: 'Space Grotesk', sans-serif;
       transition: border-color 0.2s, box-shadow 0.2s; width: 100%;
       padding: 12px 12px 12px 42px;
     }
     .input-field::placeholder { color: var(--text-secondary); }
-    .input-field:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(99,102,241,0.15); }
+    .input-field:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(0,230,118,0.2), 0 0 14px rgba(0,230,118,0.25); }
 
     @keyframes shake { 0%,100%{transform:translateX(0);} 20%,60%{transform:translateX(-6px);} 40%,80%{transform:translateX(6px);} }
     .shake { animation: shake 0.4s ease; }
@@ -105,48 +112,43 @@
     .code-display {
       font-size: 2.2rem; font-weight: 800; letter-spacing: 10px;
       color: var(--green-light);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--mono);
+      text-shadow: 0 0 18px var(--green);
     }
 
-    .copy-btn { transition:transform 0.18s,background 0.18s,border-color 0.18s; background:rgba(99,102,241,0.1); border:1px solid var(--border-green); border-radius:10px; color:var(--green-light); padding:8px 18px; font-size:0.8rem; font-weight:600; font-family:'Inter',sans-serif; cursor:pointer; display:flex; align-items:center; gap:6px; }
-    .copy-btn:hover { background:rgba(99,102,241,0.2); transform:translateY(-2px); }
-    .copy-btn.copied { background:rgba(99,102,241,0.15); border-color:rgba(99,102,241,0.35); color:var(--green-light); }
+    .copy-btn { transition:transform 0.18s,background 0.18s,border-color 0.18s; background:rgba(0,230,118,0.1); border:1px solid var(--border-green); border-radius:8px; color:var(--green-light); padding:8px 18px; font-size:0.8rem; font-weight:600; font-family:var(--mono); cursor:pointer; display:flex; align-items:center; gap:6px; text-transform:uppercase; letter-spacing:0.05em; }
+    .copy-btn:hover { background:rgba(0,230,118,0.2); transform:translateY(-2px); box-shadow:0 0 12px rgba(0,230,118,0.3); }
+    .copy-btn.copied { background:rgba(0,230,118,0.15); border-color:var(--border-green); color:var(--green-light); }
 
-    .new-btn { transition:transform 0.18s,background 0.18s; background:transparent; border:1px solid var(--border); border-radius:10px; color:var(--text-secondary); padding:8px 18px; font-size:0.8rem; font-weight:600; font-family:'Inter',sans-serif; cursor:pointer; display:flex; align-items:center; gap:6px; }
+    .new-btn { transition:transform 0.18s,background 0.18s; background:transparent; border:1px solid var(--border); border-radius:8px; color:var(--text-secondary); padding:8px 18px; font-size:0.8rem; font-weight:600; font-family:var(--mono); cursor:pointer; display:flex; align-items:center; gap:6px; text-transform:uppercase; letter-spacing:0.05em; }
     .new-btn:hover { background:var(--bg-panel); transform:translateY(-2px); color:var(--text-primary); }
 
-    .type-btn-active { background:var(--green) !important; color:#fff !important; box-shadow:0 0 12px rgba(99,102,241,0.35); }
+    .type-btn-active { background:var(--green) !important; color:#020d08 !important; box-shadow:0 0 12px rgba(0,230,118,0.35); }
 
-    /* Step guide */
-    .guide-step { display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:10px; background:rgba(99,102,241,0.05); border:1px solid rgba(99,102,241,0.12); }
-    .guide-num { width:24px; height:24px; border-radius:50%; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; flex-shrink:0; }
+    .guide-step { display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:8px; background:rgba(0,230,118,0.05); border:1px solid rgba(0,230,118,0.15); }
+    .guide-num { width:24px; height:24px; border-radius:6px; background:var(--green); color:#020d08; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; flex-shrink:0; }
 
-    /* Loading Page Overlay */
+    /* Loading Page */
     #loadingPage {
       position: fixed; inset: 0; z-index: 9999;
       background: var(--bg-primary);
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
     }
     #loadingPage.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .loading-logo {
-      width: 80px; height: 80px; border-radius: 20px;
-      object-fit: cover;
-      animation: pulseLogo 1.8s ease-in-out infinite;
-      box-shadow: 0 0 30px rgba(99,102,241,0.5);
+      width: 80px; height: 80px; border-radius: 16px; object-fit: cover;
+      animation: pulseLogo 1.6s ease-in-out infinite;
+      box-shadow: 0 0 30px rgba(0,230,118,0.5), 0 0 60px rgba(0,230,118,0.25);
+      border: 2px solid var(--border-green);
     }
-    @keyframes pulseLogo { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
-    .loading-text {
-      margin-top: 20px; font-size: 0.9rem; font-weight: 600;
-      color: var(--green-light); letter-spacing: 0.15em;
-    }
-    .loading-spinner {
-      margin-top: 16px; width: 28px; height: 28px;
-      border: 3px solid rgba(99,102,241,0.2);
-      border-top-color: var(--green-light);
-      border-radius: 50%; animation: spin 0.8s linear infinite;
-    }
+    @keyframes pulseLogo { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+    .loading-text { margin-top: 20px; font-size: 0.9rem; font-weight: 700; color: var(--green-light); letter-spacing: 0.15em; font-family: var(--mono); text-shadow:0 0 10px var(--green); }
+    .loading-bar { margin-top: 16px; width: 220px; height: 3px; background: rgba(0,230,118,0.15); border-radius: 2px; overflow: hidden; }
+    .loading-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green-dark), var(--green), var(--green-light)); box-shadow:0 0 10px var(--green); animation: loadFill 1.6s ease forwards; }
+    @keyframes loadFill { to { width: 100%; } }
+    .loading-spinner { margin-top: 14px; width: 24px; height: 24px; border: 2px solid rgba(0,230,118,0.2); border-top-color: var(--green-light); border-radius: 50%; animation: spin 0.7s linear infinite; }
 
     [data-anim] { will-change:transform,opacity; transition:opacity 0.65s cubic-bezier(0.4,0,0.2,1),transform 0.65s cubic-bezier(0.4,0,0.2,1); }
     [data-anim="fade-up"] { opacity:0; transform:translateY(28px); }
@@ -155,82 +157,29 @@
     [data-delay="1"] { transition-delay:0.1s; }
     [data-delay="2"] { transition-delay:0.2s; }
   </style>
-  <style id="amon-theme-override">
-    :root {
-      --bg-primary:   #050814;
-      --bg-secondary: rgba(15,20,40,0.55);
-      --bg-panel:     rgba(20,26,46,0.7);
-      --bg-input:     rgba(20,26,46,0.7);
-      --green:        #6366f1;
-      --green-light:  #a5b4fc;
-      --green-dark:   #312e81;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --border:       rgba(148,163,184,0.18);
-      --border-green: rgba(99,102,241,0.45);
-      --teal:         #22d3ee;
-    }
-    body {
-      background: radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,0.25), transparent 60%),
-                  radial-gradient(900px 500px at 100% 10%, rgba(34,211,238,0.18), transparent 60%),
-                  var(--bg-primary) !important;
-    }
-    body::before { display: none !important; }
-    .nav-bar { background: rgba(5,8,20,0.7) !important; backdrop-filter: blur(24px) !important; border-bottom: 1px solid var(--border) !important; }
-    .wa-card, .card, .stat-card, .step-item, .guide-step {
-      background: rgba(15,20,40,0.5) !important;
-      backdrop-filter: blur(16px) !important;
-      -webkit-backdrop-filter: blur(16px) !important;
-      border: 1px solid var(--border) !important;
-      border-radius: 20px !important;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.35) !important;
-    }
-    .wa-card:hover { transform: translateY(-8px) !important; border-color: var(--border-green) !important; box-shadow: 0 20px 50px rgba(99,102,241,0.25) !important; }
-    .btn, .btn-green, .btn-dark, .btn-outline, .btn-primary, .btn-ghost {
-      border-radius: 14px !important;
-      font-weight: 600 !important;
-    }
-    .btn-green, .btn-primary { background: linear-gradient(135deg, #6366f1, #22d3ee) !important; box-shadow: 0 6px 24px rgba(99,102,241,0.4) !important; border: none !important; }
-    .btn-green:hover, .btn-primary:hover { filter: brightness(1.1) !important; box-shadow: 0 10px 32px rgba(99,102,241,0.55) !important; }
-    .status-badge { background: rgba(99,102,241,0.12) !important; border-color: var(--border-green) !important; color: var(--green-light) !important; }
-    .step-num, .guide-num { background: linear-gradient(135deg,#6366f1,#22d3ee) !important; box-shadow: 0 0 14px rgba(99,102,241,0.5) !important; }
-    .card-icon { background: rgba(99,102,241,0.15) !important; border-color: var(--border-green) !important; border-radius: 14px !important; }
-    .card-icon i { color: var(--green-light) !important; }
-    .chat-bubble-out { background: rgba(99,102,241,0.18) !important; border-color: var(--border-green) !important; }
-    .marquee-wrap { background: linear-gradient(90deg,#312e81,#6366f1) !important; }
-    .social-icon:hover { background: rgba(99,102,241,0.2) !important; color: var(--green-light) !important; border-color: var(--border-green) !important; }
-    .sidebar-link:hover { background: rgba(99,102,241,0.12) !important; border-color: var(--border-green) !important; color: var(--green-light) !important; }
-    .footer-link:hover { color: var(--green-light) !important; }
-    input:focus, .input-field:focus { border-color: var(--green) !important; box-shadow: 0 0 0 3px rgba(99,102,241,0.2) !important; }
-    .code-display { color: var(--green-light) !important; }
-    .copy-btn { background: rgba(99,102,241,0.12) !important; border-color: var(--border-green) !important; color: var(--green-light) !important; }
-    .loading-logo { box-shadow: 0 0 40px rgba(99,102,241,0.6) !important; }
-    .loading-text { color: var(--green-light) !important; }
-    .loading-spinner { border-top-color: var(--green-light) !important; }
-    .qr-corner { border-color: var(--green-light) !important; }
-    .qr-scan-line { background: linear-gradient(90deg, transparent, var(--green-light), transparent) !important; box-shadow: 0 0 8px var(--green-light) !important; }
-  </style>
-
 </head>
 <body>
   <!-- Loading Page -->
   <div id="loadingPage">
     <img src="/amon-xmd.jpg" alt="Loading" class="loading-logo" onerror="this.style.display='none'">
-    <p class="loading-text">CONNECTING TO AMON-XMD...</p>
+    <p class="loading-text">INITIALIZING AMON-XMD...</p>
+    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
     <div class="loading-spinner"></div>
   </div>
 
-  <div class="blob" style="width:380px;height:380px;top:-100px;left:-80px;background:rgba(99,102,241,0.1);animation:floaty 16s ease-in-out infinite;"></div>
-  <div class="blob" style="width:300px;height:300px;bottom:10%;right:-60px;background:rgba(49,46,129,0.07);animation:floaty 20s ease-in-out 5s infinite;"></div>
+  <canvas id="techBg"></canvas>
+
+  <div class="blob" style="width:380px;height:380px;top:-100px;left:-80px;background:rgba(0,230,118,0.08);animation:floaty 16s ease-in-out infinite;position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0;"></div>
+  <div class="blob" style="width:300px;height:300px;bottom:10%;right:-60px;background:rgba(0,107,60,0.06);animation:floaty 20s ease-in-out 5s infinite;position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0;"></div>
 
   <nav class="nav-bar sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3 no-underline">
         <div class="flex items-center gap-1.5">
-          <img src="/amon-xmd.jpg" alt="AMON-XMD" class="w-8 h-8 rounded-xl object-cover" style="box-shadow:0 0 10px rgba(99,102,241,0.35);" onerror="this.style.display='none'">
+          <img src="/amon-xmd.jpg" alt="AMON-XMD" class="w-8 h-8 rounded-lg object-cover" style="box-shadow:0 0 10px rgba(0,230,118,0.35);border:1px solid var(--border-green);" onerror="this.style.display='none'">
         </div>
         <div class="flex flex-col leading-none">
-          <span class="text-sm font-bold" style="color:var(--text-primary)">AMON-XMD</span>
+          <span class="text-sm font-bold font-mono" style="color:var(--text-primary)">AMON-XMD</span>
           <span class="text-[9px] font-semibold tracking-[0.2em]" style="color:var(--green-light)">PAIR CODE</span>
         </div>
       </a>
@@ -243,7 +192,7 @@
         <a href="/qr" class="hidden md:inline-flex btn btn-ghost py-2 px-4 text-xs">
           <span class="icon-anim"><i class="fas fa-qrcode"></i></span> Try QR Instead
         </a>
-        <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-xl outline-none focus:outline-none" style="background:var(--bg-panel);border:1px solid var(--border);color:var(--text-secondary);">
+        <button id="menuBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg outline-none focus:outline-none" style="background:var(--bg-panel);border:1px solid var(--border);color:var(--text-secondary);">
           <i class="fas fa-bars" id="menuIcon"></i>
         </button>
       </div>
@@ -255,7 +204,7 @@
     <div class="flex items-center justify-between px-5 mb-6">
       <div class="flex items-center gap-2">
         <img src="/amon-xmd.jpg" alt="AMON-XMD" class="w-7 h-7 rounded-lg object-cover" onerror="this.style.display='none'">
-        <span class="text-sm font-bold" style="color:var(--text-primary)">AMON-XMD</span>
+        <span class="text-sm font-bold font-mono" style="color:var(--text-primary)">AMON-XMD</span>
       </div>
       <button id="closeBtn" class="w-8 h-8 flex items-center justify-center rounded-lg" style="background:var(--bg-panel);color:var(--text-secondary);">
         <i class="fas fa-times text-sm"></i>
@@ -263,119 +212,53 @@
     </div>
     <div class="px-3 flex-1 space-y-1">
       <a href="/" class="sidebar-link"><i class="fas fa-house"></i> Home</a>
-      <a href="/pair" class="sidebar-link" style="background:rgba(99,102,241,0.1);border-color:var(--border-green);color:var(--green-light);"><i class="fas fa-link"></i> Pair Code</a>
+      <a href="/pair" class="sidebar-link" style="background:rgba(0,230,118,0.1);border-color:var(--border-green);color:var(--green-light);"><i class="fas fa-link"></i> Pair Code</a>
       <a href="/qr" class="sidebar-link"><i class="fas fa-qrcode"></i> QR Code</a>
       <a href="https://github.com/amondev254/AMON-XMD" target="_blank" class="sidebar-link"><i class="fab fa-github"></i> GitHub Repo</a>
       <a href="https://whatsapp.com/channel/0029VbDyZnG7NoZzRQbTHY0z" target="_blank" class="sidebar-link"><i class="fab fa-whatsapp"></i> WA Channel</a>
       <a href="https://t.me/Demon_lord_dev" target="_blank" class="sidebar-link"><i class="fab fa-telegram"></i> Telegram</a>
     </div>
     <div class="px-5 pt-4" style="border-top:1px solid var(--border);">
-      <p style="color:var(--text-secondary);font-size:0.75rem;">⚡ Powered by AMON-XMD</p>
+      <p style="color:var(--text-secondary);font-size:0.75rem;font-family:var(--mono);">⚡ Powered by AMON-XMD</p>
     </div>
   </aside>
 
   <main class="relative z-10">
-    <section class="min-h-[calc(100vh-56px)] flex flex-col items-center justify-center px-5 py-12">
-      <div class="w-full max-w-md">
-
-        <div class="text-center mb-8" data-anim="fade-up">
-          <div class="flex justify-center mb-5">
-            <div class="relative">
-              <div class="flex items-center gap-2">
-                <img src="/amon-xmd.jpg"
-                  alt="AMON-XMD"
-                  class="w-16 h-16 rounded-2xl object-cover"
-                  style="box-shadow:0 0 20px rgba(99,102,241,0.4);border:2px solid var(--border-green);"
-                  onerror="this.style.display='none'">
-                <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:var(--green);box-shadow:0 0 20px rgba(99,102,241,0.35);">
-                  <i class="fas fa-link" style="color:#fff;font-size:1.2rem;"></i>
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="text-xs font-semibold tracking-[0.2em] mb-1" style="color:var(--green-light);">// PAIR CODE LOGIN</p>
-          <h1 class="text-2xl font-bold mb-1" style="color:var(--text-primary);">Connect Your WhatsApp</h1>
-          <p class="text-sm" style="color:var(--text-secondary);">Enter your number with country code — no + sign</p>
+    <section class="min-h-screen flex items-center justify-center px-5 pt-20 pb-16">
+      <div class="max-w-lg mx-auto w-full">
+        <div class="text-center mb-8" data-anim="zoom-in">
+          <img src="/amon-xmd.jpg" alt="AMON-XMD" class="w-20 h-20 rounded-2xl object-cover mx-auto" style="box-shadow:0 0 30px rgba(0,230,118,0.5);border:2px solid var(--border-green);">
+          <h1 class="text-3xl font-extrabold mt-4 font-mono" style="color:var(--text-primary);">PAIR CODE</h1>
+          <p class="text-sm mt-1" style="color:var(--text-secondary);">Link with an 8-digit code</p>
         </div>
 
-        <div class="card p-7" data-anim="zoom-in" data-delay="1">
+        <div class="card p-7" data-anim="fade-up" data-delay="1">
+          <!-- Form Section -->
           <div id="formSection">
-            <div class="mb-5">
-              <label for="phoneNumber" class="block text-xs font-semibold uppercase tracking-widest mb-2" style="color:var(--text-secondary);">Phone Number</label>
-              <div class="relative">
-                <i class="fas fa-mobile-alt absolute left-3.5 top-1/2 -translate-y-1/2 text-xs" style="color:var(--green-light);"></i>
-                <input id="phoneNumber" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 2547xxxxxxxx" class="input-field">
-              </div>
-              <p id="phoneError" class="text-xs mt-2 hidden flex items-center gap-1.5" style="color:#f87171;">
-                <i class="fas fa-exclamation-triangle"></i>
-                <span id="phoneErrorText"></span>
-              </p>
+            <label class="block text-xs font-semibold mb-2 font-mono" style="color:var(--text-secondary);">PHONE NUMBER</label>
+            <div class="relative">
+              <i class="fas fa-phone absolute left-3 top-1/2 -translate-y-1/2 text-xs" style="color:var(--text-secondary);"></i>
+              <input id="phoneNumber" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 2547xxxxxxxx" class="input-field">
             </div>
+            <p id="phoneError" class="text-xs mt-2 hidden flex items-center gap-1.5" style="color:#f87171;">
+              <i class="fas fa-circle-exclamation text-xs"></i>
+              <span id="phoneErrorText"></span>
+            </p>
 
-            <button id="submitBtn" class="btn btn-primary w-full py-3 text-sm">
-              <span id="btnContent" class="flex items-center gap-2">
-                <span class="icon-anim"><i class="fab fa-whatsapp"></i></span>
-                <span>GET PAIR CODE</span>
-              </span>
-              <span id="btnLoading" class="hidden flex items-center gap-2">
-                <span class="spinner"></span>
-                <span>Connecting...</span>
-              </span>
+            <button id="submitBtn" class="btn btn-primary w-full py-3 text-sm mt-5">
+              <span id="btnContent" class="flex items-center gap-2"><i class="fas fa-link"></i> Get Pair Code</span>
+              <span id="btnLoading" class="hidden flex items-center gap-2"><div class="spinner"></div> Generating...</span>
             </button>
-
             <p id="generalError" class="text-xs text-center mt-3 hidden" style="color:#f87171;"></p>
-
-            <!-- How to link guide -->
-            <div class="mt-6 rounded-xl p-4" style="background:rgba(99,102,241,0.05);border:1px solid rgba(99,102,241,0.15);">
-              <p class="text-xs font-semibold mb-3 flex items-center gap-2" style="color:var(--green-light);">
-                <i class="fas fa-circle-info"></i> How to link with pair code
-              </p>
-              <div class="space-y-2">
-                <div class="guide-step">
-                  <div class="guide-num">1</div>
-                  <p class="text-xs" style="color:var(--text-secondary);">Enter your WhatsApp number above</p>
-                </div>
-                <div class="guide-step">
-                  <div class="guide-num">2</div>
-                  <p class="text-xs" style="color:var(--text-secondary);">Click <strong style="color:var(--text-primary);">GET PAIR CODE</strong> and wait for the code</p>
-                </div>
-                <div class="guide-step">
-                  <div class="guide-num">3</div>
-                  <p class="text-xs" style="color:var(--text-secondary);">Open WhatsApp → <strong style="color:var(--green-light);">Settings → Linked Devices → Link a Device</strong></p>
-                </div>
-                <div class="guide-step">
-                  <div class="guide-num">4</div>
-                  <p class="text-xs" style="color:var(--text-secondary);">Tap <strong style="color:var(--text-primary);">"Link with phone number instead"</strong> and enter the 8-digit code</p>
-                </div>
-                <div class="guide-step">
-                  <div class="guide-num">5</div>
-                  <p class="text-xs" style="color:var(--text-secondary);">Your session ID will be sent via WhatsApp ✅</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-5 pt-4 flex items-center justify-center gap-3" style="border-top:1px solid var(--border);">
-              <span class="text-xs" style="color:var(--text-secondary);">Prefer QR?</span>
-              <a href="/qr" class="text-xs font-medium no-underline flex items-center gap-1" style="color:var(--green-light);">
-                <i class="fas fa-qrcode text-xs"></i> Scan QR instead
-              </a>
-            </div>
           </div>
 
+          <!-- Result Section -->
           <div id="resultSection" class="hidden">
-            <div class="text-center mb-6">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-3" style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);">
-                <i class="fab fa-whatsapp text-xl" style="color:var(--green-light);"></i>
-              </div>
-              <p class="font-semibold text-sm mb-1" style="color:var(--text-primary);">Your Pair Code is Ready</p>
-              <p class="text-xs" style="color:var(--text-secondary);">WhatsApp → Linked Devices → Link a Device → Enter code</p>
+            <div class="text-center mb-5">
+              <p class="text-xs font-semibold tracking-[0.2em] mb-3 font-mono" style="color:var(--green-light);">YOUR PAIR CODE</p>
+              <div class="code-display" id="pairCode">------</div>
             </div>
-
-            <div class="relative rounded-2xl p-5 text-center mb-5" style="background:rgba(99,102,241,0.07);border:1px solid var(--border-green);">
-              <p id="pairCode" class="code-display"></p>
-              <p class="text-xs mt-2" style="color:var(--text-secondary);">Enter this 8-digit code in WhatsApp</p>
-            </div>
-
+            <p class="text-xs text-center mb-5" style="color:var(--text-secondary);">Enter this code in WhatsApp → Linked Devices → Link a Device</p>
             <div class="flex gap-3 justify-center">
               <button id="copyBtn" class="copy-btn">
                 <i class="fas fa-copy text-xs"></i>
@@ -387,24 +270,23 @@
             </div>
 
             <div class="mt-5 pt-5 text-center" style="border-top:1px solid var(--border);">
-              <a href="/" class="text-xs no-underline flex items-center justify-center gap-1.5" style="color:var(--text-secondary);">
+              <a href="/" class="text-xs no-underline flex items-center justify-center gap-1.5" style="color:var(--text-secondary);font-family:var(--mono);">
                 <i class="fas fa-arrow-left text-xs"></i> Back to Home
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Mini stats -->
         <div class="mt-6 grid grid-cols-3 gap-3" data-anim="fade-up" data-delay="2">
-          <div class="text-center p-3 rounded-xl" style="background:var(--bg-secondary);border:1px solid var(--border);">
+          <div class="text-center p-3 rounded-lg" style="background:var(--bg-secondary);border:1px solid var(--border);">
             <i class="fas fa-shield-halved text-sm mb-1.5 block" style="color:var(--green-light);"></i>
             <p class="text-xs" style="color:var(--text-secondary);">Encrypted</p>
           </div>
-          <div class="text-center p-3 rounded-xl" style="background:var(--bg-secondary);border:1px solid var(--border);">
+          <div class="text-center p-3 rounded-lg" style="background:var(--bg-secondary);border:1px solid var(--border);">
             <i class="fas fa-bolt text-sm mb-1.5 block" style="color:var(--green-light);"></i>
             <p class="text-xs" style="color:var(--text-secondary);">Instant</p>
           </div>
-          <div class="text-center p-3 rounded-xl" style="background:var(--bg-secondary);border:1px solid var(--border);">
+          <div class="text-center p-3 rounded-lg" style="background:var(--bg-secondary);border:1px solid var(--border);">
             <i class="fas fa-mobile-screen text-sm mb-1.5 block" style="color:var(--green-light);"></i>
             <p class="text-xs" style="color:var(--text-secondary);">Secure</p>
           </div>
@@ -417,7 +299,7 @@
       <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-2">
           <img src="/amon-xmd.jpg" class="w-6 h-6 rounded-lg object-cover" onerror="this.style.display='none'">
-          <span class="text-xs font-bold" style="color:var(--text-primary);">AMON-XMD</span>
+          <span class="text-xs font-bold font-mono" style="color:var(--text-primary);">AMON-XMD</span>
         </div>
         <p class="text-xs text-center mono" style="color:var(--text-secondary);">&copy; <span id="yr"></span> AMON-XMD &mdash; <a href="https://github.com/amondev254" target="_blank" style="color:var(--green-light);text-decoration:none;">Demon Lord</a></p>
         <div class="flex gap-2">
@@ -430,9 +312,8 @@
   </main>
 
   <script>
-    // Hide loading page when DOM is ready
     window.addEventListener('load', () => {
-      document.getElementById('loadingPage').classList.add('hidden');
+      setTimeout(() => { document.getElementById('loadingPage').classList.add('hidden'); }, 1100);
     });
 
     document.getElementById('yr').textContent = new Date().getFullYear();
@@ -479,7 +360,6 @@
       phoneError.classList.add('hidden'); generalError.classList.add('hidden');
       btnContent.classList.add('hidden'); btnLoading.classList.remove('hidden'); submitBtn.disabled = true;
       try {
-        // Only 'number' is needed since bot selection is removed
         const res = await fetch(`/code?number=${encodeURIComponent(num)}`);
         const data = await res.json();
         const code = data.code || '';
@@ -503,6 +383,41 @@
     newCodeBtn.addEventListener('click', () => {
       resultSection.classList.add('hidden'); formSection.classList.remove('hidden');
     });
+
+    // Tech bg
+    (function() {
+      const c = document.getElementById('techBg');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      let w, h, pts = [];
+      function resize() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+      resize(); window.addEventListener('resize', resize);
+      const N = 60;
+      for (let i = 0; i < N; i++) pts.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.35, vy: (Math.random()-0.5)*0.35 });
+      function draw() {
+        ctx.clearRect(0,0,w,h);
+        for (let i=0;i<N;i++){
+          const p = pts[i];
+          p.x += p.vx; p.y += p.vy;
+          if (p.x<0||p.x>w) p.vx*=-1;
+          if (p.y<0||p.y>h) p.vy*=-1;
+          ctx.fillStyle = 'rgba(0,230,118,0.6)';
+          ctx.shadowColor = '#00e676'; ctx.shadowBlur = 6;
+          ctx.beginPath(); ctx.arc(p.x,p.y,1.6,0,Math.PI*2); ctx.fill(); ctx.shadowBlur=0;
+        }
+        for (let i=0;i<N;i++) for (let j=i+1;j<N;j++){
+          const a=pts[i], b=pts[j];
+          const d = Math.hypot(a.x-b.x, a.y-b.y);
+          if (d < 130) {
+            ctx.strokeStyle = `rgba(0,230,118,${0.16*(1-d/130)})`;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
   </script>
 </body>
 </html>
