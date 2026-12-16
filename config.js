@@ -8,7 +8,7 @@ require('dotenv').config({
 
 module.exports = {
     PORT: process.env.PORT || 50900,
-    SESSION_PREFIX: "AMON~",
+    SESSION_PREFIX: "AMON-XMD~",
     GC_JID: process.env.GC_JID || "120363412764664611@g.us",
     DATABASE_URL: process.env.DATABASE_URL || "",
     BOT_REPO: process.env.BOT_REPO || "https://github.com/amondev254/AMON-XMD",
