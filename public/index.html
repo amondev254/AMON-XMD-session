@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <title>AMON-XMD | Session Studio</title>
   <meta name="description" content="AMON-XMD — Generate your WhatsApp session with pair code or QR code. Fast, secure, dark-mode WhatsApp experience.">
-  <meta name="theme-color" content="#0a3d2a">
+  <meta name="theme-color" content="#0b1220">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,18 +15,18 @@
     html { scroll-behavior: smooth; }
 
     :root {
-      --bg-primary:   #061a12; /* Deep Dark Green */
-      --bg-secondary: #0b2e1f; /* Darker Green */
-      --bg-panel:     #0f3d2a; /* Panel Green */
-      --bg-input:     #0f3d2a;
-      --green:        #0a4d34; /* Main Brand Green */
-      --green-light:  #167a55; /* Lighter Green */
-      --green-dark:   #083d29;
+      --bg-primary:   #0b1220; /* Deep Dark Green */
+      --bg-secondary: #111827; /* Darker Green */
+      --bg-panel:     #1f2937; /* Panel Green */
+      --bg-input:     #1f2937;
+      --green:        #059669; /* Main Brand Green */
+      --green-light:  #10b981; /* Lighter Green */
+      --green-dark:   #064e3b;
       --text-primary: #e9edef;
       --text-secondary: #8696a0;
       --border:       rgba(134,150,160,0.15);
-      --border-green: rgba(10,77,52,0.35);
-      --teal:         #02b0a0;
+      --border-green: rgba(5,150,105,0.35);
+      --teal:         #06b6d4;
     }
 
     body {
@@ -46,7 +46,7 @@
     body::before {
       content: '';
       position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230a4d34' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23059669' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
       pointer-events: none; z-index: 0;
     }
 
@@ -77,7 +77,7 @@
       transition: background 0.18s, color 0.18s, transform 0.18s;
       border: 1px solid transparent;
     }
-    .sidebar-link:hover { background: rgba(10,77,52,0.1); border-color: var(--border-green); color: var(--green-light); transform: translateX(4px); }
+    .sidebar-link:hover { background: rgba(5,150,105,0.1); border-color: var(--border-green); color: var(--green-light); transform: translateX(4px); }
     .sidebar-link i { width: 18px; text-align: center; }
     #sidebar { transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
     #sidebarOverlay { transition: opacity 0.3s ease; }
@@ -92,14 +92,14 @@
     .btn:active { transform: scale(0.97) !important; }
     .btn-green {
       background: var(--green); color: #fff;
-      box-shadow: 0 4px 20px rgba(10,77,52,0.35);
+      box-shadow: 0 4px 20px rgba(5,150,105,0.35);
     }
-    .btn-green:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(10,77,52,0.5); filter: brightness(1.05); }
+    .btn-green:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(5,150,105,0.5); filter: brightness(1.05); }
     .btn-outline {
       background: transparent; border: 1.5px solid var(--border);
       color: var(--text-secondary);
     }
-    .btn-outline:hover { transform: translateY(-3px); border-color: var(--green); color: var(--green-light); background: rgba(10,77,52,0.06); }
+    .btn-outline:hover { transform: translateY(-3px); border-color: var(--green); color: var(--green-light); background: rgba(5,150,105,0.06); }
     .btn-dark {
       background: var(--bg-panel); color: var(--text-secondary); border: 1px solid var(--border);
     }
@@ -125,7 +125,7 @@
     .wa-card:hover::before { opacity: 1; }
     .card-icon {
       width: 48px; height: 48px; border-radius: 14px;
-      background: rgba(10,77,52,0.12); border: 1px solid var(--border-green);
+      background: rgba(5,150,105,0.12); border: 1px solid var(--border-green);
       display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
       transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
     }
@@ -135,7 +135,7 @@
     /* Status badge */
     .status-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(10,77,52,0.1); border: 1px solid var(--border-green);
+      background: rgba(5,150,105,0.1); border: 1px solid var(--border-green);
       border-radius: 999px; padding: 6px 16px;
       font-size: 0.72rem; font-weight: 600; color: var(--green-light);
       letter-spacing: 0.06em;
@@ -149,13 +149,13 @@
       background: var(--bg-secondary); border: 1px solid var(--border);
       transition: border-color 0.2s, background 0.2s;
     }
-    .step-item:hover { border-color: var(--border-green); background: rgba(10,77,52,0.05); }
+    .step-item:hover { border-color: var(--border-green); background: rgba(5,150,105,0.05); }
     .step-num {
       width: 32px; height: 32px; border-radius: 50%;
       background: var(--green); color: #fff;
       display: flex; align-items: center; justify-content: center;
       font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
-      box-shadow: 0 0 12px rgba(10,77,52,0.4);
+      box-shadow: 0 0 12px rgba(5,150,105,0.4);
     }
 
     /* Chat bubble decorative */
@@ -166,7 +166,7 @@
       font-size: 0.875rem; color: var(--text-primary);
     }
     .chat-bubble-out {
-      background: rgba(10,77,52,0.12); border-radius: 12px 0 12px 12px;
+      background: rgba(5,150,105,0.12); border-radius: 12px 0 12px 12px;
       padding: 10px 14px; position: relative;
       border: 1px solid var(--border-green);
       font-size: 0.875rem; color: var(--text-primary);
@@ -189,7 +189,7 @@
       color: var(--text-secondary); font-size: 0.9rem; text-decoration: none;
       transition: background 0.2s, color 0.2s, transform 0.2s, border-color 0.2s;
     }
-    .social-icon:hover { background: rgba(10,77,52,0.15); color: var(--green-light); border-color: var(--border-green); transform: translateY(-3px); }
+    .social-icon:hover { background: rgba(5,150,105,0.15); color: var(--green-light); border-color: var(--border-green); transform: translateY(-3px); }
 
     /* Marquee */
     .marquee-wrap { background: var(--green-dark); overflow: hidden; white-space: nowrap; }
@@ -246,15 +246,15 @@
 </head>
 <body>
   <!-- Blobs -->
-  <div class="blob" style="width:500px;height:500px;top:-150px;left:-150px;background:rgba(10,77,52,0.12);animation:floaty 18s ease-in-out infinite;"></div>
-  <div class="blob" style="width:400px;height:400px;bottom:0;right:-100px;background:rgba(8,61,41,0.1);animation:floaty 22s ease-in-out 6s infinite;"></div>
+  <div class="blob" style="width:500px;height:500px;top:-150px;left:-150px;background:rgba(5,150,105,0.12);animation:floaty 18s ease-in-out infinite;"></div>
+  <div class="blob" style="width:400px;height:400px;bottom:0;right:-100px;background:rgba(6,78,59,0.1);animation:floaty 22s ease-in-out 6s infinite;"></div>
 
   <!-- Nav -->
   <nav class="nav-bar sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-5 h-15 py-3 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3 no-underline group">
         <div class="flex items-center gap-2">
-          <img src="https://i.ibb.co/G4f0D721/img-0pyiocoxw4.jpg" alt="AMON-XMD" class="w-9 h-9 rounded-xl object-cover" style="box-shadow:0 0 12px rgba(10,77,52,0.4);" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <img src="/amon-xmd.jpg" alt="AMON-XMD" class="w-9 h-9 rounded-xl object-cover" style="box-shadow:0 0 12px rgba(5,150,105,0.4);" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
           <div style="display:none;width:36px;height:36px;border-radius:12px;background:var(--green);align-items:center;justify-content:center;">
             <i class="fas fa-robot" style="color:#fff;font-size:0.85rem;"></i>
           </div>
@@ -286,7 +286,7 @@
   <aside id="sidebar" class="fixed top-0 left-0 z-50 h-full w-72 flex flex-col pt-5 pb-8 transform -translate-x-full" style="background:var(--bg-secondary);border-right:1px solid var(--border);">
     <div class="flex items-center justify-between px-5 mb-6">
       <div class="flex items-center gap-2">
-        <img src="https://i.ibb.co/G4f0D721/img-0pyiocoxw4.jpg" alt="AMON-XMD" class="w-8 h-8 rounded-lg object-cover" onerror="this.style.display='none'">
+        <img src="/amon-xmd.jpg" alt="AMON-XMD" class="w-8 h-8 rounded-lg object-cover" onerror="this.style.display='none'">
         <span class="text-sm font-bold" style="color:var(--text-primary)">AMON-XMD</span>
       </div>
       <button id="closeBtn" class="w-8 h-8 flex items-center justify-center rounded-lg" style="background:var(--bg-panel);color:var(--text-secondary);">
@@ -294,7 +294,7 @@
       </button>
     </div>
     <div class="px-3 flex-1 space-y-1">
-      <a href="/" class="sidebar-link" style="background:rgba(10,77,52,0.1);border-color:var(--border-green);color:var(--green-light);"><i class="fas fa-house"></i> Home</a>
+      <a href="/" class="sidebar-link" style="background:rgba(5,150,105,0.1);border-color:var(--border-green);color:var(--green-light);"><i class="fas fa-house"></i> Home</a>
       <a href="/pair" class="sidebar-link"><i class="fas fa-link"></i> Pair Code</a>
       <a href="/qr" class="sidebar-link"><i class="fas fa-qrcode"></i> QR Code</a>
       <a href="https://github.com/amondev254/AMON-XMD" target="_blank" class="sidebar-link"><i class="fab fa-github"></i> GitHub Repo</a>
@@ -322,15 +322,15 @@
         <div class="flex justify-center mb-8" data-anim="zoom-in" data-delay="1">
           <div class="relative inline-flex items-end gap-3">
             <div class="relative">
-              <img src="https://i.ibb.co/G4f0D721/img-0pyiocoxw4.jpg"
+              <img src="/amon-xmd.jpg"
                 alt="AMON-XMD"
                 class="w-24 h-24 rounded-2xl object-cover"
-                style="box-shadow:0 8px 32px rgba(10,77,52,0.35);border:2px solid var(--border-green);"
+                style="box-shadow:0 8px 32px rgba(5,150,105,0.35);border:2px solid var(--border-green);"
                 onerror="this.src='';this.style.display='none';this.nextElementSibling.style.display='flex'">
               <div style="display:none;width:96px;height:96px;border-radius:16px;background:linear-gradient(135deg,var(--green-dark),var(--green));align-items:center;justify-content:center;font-size:2rem;color:#fff;">🤖</div>
             </div>
 
-            <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-2" style="background:var(--green);box-shadow:0 0 30px rgba(10,77,52,0.4);z-index:2;">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-2" style="background:var(--green);box-shadow:0 0 30px rgba(5,150,105,0.4);z-index:2;">
               <i class="fab fa-whatsapp" style="color:#fff;font-size:1.8rem;"></i>
             </div>
           </div>
@@ -404,7 +404,7 @@
           <!-- Method 1: Pair Code -->
           <div data-anim="slide-left" data-delay="1">
             <div class="flex items-center gap-3 mb-5">
-              <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--green);box-shadow:0 0 14px rgba(10,77,52,0.4);">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--green);box-shadow:0 0 14px rgba(5,150,105,0.4);">
                 <i class="fas fa-link" style="color:#fff;font-size:0.85rem;"></i>
               </div>
               <h3 class="text-lg font-bold" style="color:var(--text-primary);">Method 1 — Pair Code</h3>
@@ -546,13 +546,13 @@
         <p class="text-xs font-semibold tracking-[0.25em] mb-6 text-center" style="color:var(--green-light);">// WHAT YOU'LL RECEIVE</p>
         <div class="rounded-2xl overflow-hidden" style="background:var(--bg-secondary);border:1px solid var(--border);">
           <div class="flex items-center gap-3 px-5 py-4" style="background:var(--bg-panel);border-bottom:1px solid var(--border);">
-            <img src="https://i.ibb.co/G4f0D721/img-0pyiocoxw4.jpg" class="w-9 h-9 rounded-full object-cover" onerror="this.src='';">
+            <img src="/amon-xmd.jpg" class="w-9 h-9 rounded-full object-cover" onerror="this.src='';">
             <div>
               <p class="text-sm font-semibold" style="color:var(--text-primary);">AMON-XMD</p>
               <p class="text-xs" style="color:var(--green-light);">online</p>
             </div>
           </div>
-          <div class="p-5 space-y-4" style="background-image:url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%230a4d34\' fill-opacity=\'0.03\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');">
+          <div class="p-5 space-y-4" style="background-image:url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23059669\' fill-opacity=\'0.03\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');">
             <div class="chat-bubble max-w-xs">
               <p class="text-xs" style="color:var(--text-secondary);">🔗 Your Session ID</p>
               <p class="font-mono text-xs mt-1 break-all" style="color:var(--green-light);">AMON~AbCd1234...encrypted_session_data...</p>
@@ -602,7 +602,7 @@
         <div class="flex flex-col sm:flex-row gap-8 mb-8">
           <div class="flex-1">
             <div class="flex items-center gap-2.5 mb-3">
-              <img src="https://i.ibb.co/G4f0D721/img-0pyiocoxw4.jpg" class="w-7 h-7 rounded-lg object-cover" onerror="this.style.display='none'">
+              <img src="/amon-xmd.jpg" class="w-7 h-7 rounded-lg object-cover" onerror="this.style.display='none'">
               <span class="text-sm font-bold" style="color:var(--text-primary);">AMON-XMD</span>
             </div>
             <p class="text-xs leading-relaxed mb-4 max-w-xs" style="color:var(--text-secondary);">WhatsApp session generator powered by AMON-XMD. Built by Demon Lord.</p>
