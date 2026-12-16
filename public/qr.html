@@ -4,29 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <title>AMON-XMD | QR Code Login</title>
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#0a0e1a">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg-primary:   #0b1220; /* Deep Dark Green */
-      --bg-secondary: #111827; /* Darker Green */
-      --bg-panel:     #1f2937; /* Panel Green */
-      --green:        #059669; /* Main Brand Green */
-      --green-light:  #10b981; /* Lighter Green */
-      --green-dark:   #064e3b;
+      --bg-primary:   #0a0e1a; /* Deep Dark Green */
+      --bg-secondary: #0f1424; /* Darker Green */
+      --bg-panel:     #141a2e; /* Panel Green */
+      --green:        #6366f1; /* Main Brand Green */
+      --green-light:  #818cf8; /* Lighter Green */
+      --green-dark:   #312e81;
       --text-primary: #e9edef;
       --text-secondary: #8696a0;
-      --border:       rgba(134,150,160,0.15);
-      --border-green: rgba(5,150,105,0.35);
+      --border:       rgba(148,163,184,0.15);
+      --border-green: rgba(99,102,241,0.35);
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       background: var(--bg-primary);
       color: var(--text-primary);
       min-height: 100vh;
@@ -41,37 +41,37 @@
     body::before {
       content: '';
       position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23059669' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236366f1' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
       pointer-events: none; z-index: 0;
     }
 
     .blob { position: fixed; border-radius: 50%; filter: blur(110px); pointer-events: none; z-index: 0; }
     @keyframes floaty { 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(25px,-20px) scale(1.05);} }
 
-    .nav-bar { background: rgba(6,26,18,0.92); border-bottom: 1px solid var(--border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .nav-bar { background: rgba(10,14,26,0.92); border-bottom: 1px solid var(--border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
     .nav-link { color: var(--text-secondary); font-size: 0.875rem; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.18s; position: relative; padding-bottom: 2px; }
     .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--green); border-radius:2px; transition:width 0.22s; }
     .nav-link:hover { color: var(--green-light); }
     .nav-link:hover::after { width: 100%; }
 
     .sidebar-link { display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:10px; color:var(--text-secondary); text-decoration:none; font-size:0.875rem; font-weight:500; transition:background 0.18s,color 0.18s,transform 0.18s; border:1px solid transparent; }
-    .sidebar-link:hover { background:rgba(5,150,105,0.1); border-color:var(--border-green); color:var(--green-light); transform:translateX(4px); }
+    .sidebar-link:hover { background:rgba(99,102,241,0.1); border-color:var(--border-green); color:var(--green-light); transform:translateX(4px); }
     .sidebar-link i { width:18px; text-align:center; }
     #sidebar { transition:transform 0.3s cubic-bezier(0.4,0,0.2,1); }
     #sidebarOverlay { transition:opacity 0.3s ease; }
 
     .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; border-radius:12px; font-weight:600; font-size:0.875rem; font-family:'Inter',sans-serif; cursor:pointer; border:none; text-decoration:none; transition:transform 0.18s,box-shadow 0.18s; }
     .btn:active { transform:scale(0.97) !important; }
-    .btn-primary { background:var(--green); color:#fff; box-shadow:0 4px 20px rgba(5,150,105,0.3); }
-    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 8px 30px rgba(5,150,105,0.45); filter:brightness(1.05); }
+    .btn-primary { background:var(--green); color:#fff; box-shadow:0 4px 20px rgba(99,102,241,0.3); }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 8px 30px rgba(99,102,241,0.45); filter:brightness(1.05); }
     .btn-ghost { background:var(--bg-panel); border:1px solid var(--border-green); color:var(--green-light); }
-    .btn-ghost:hover { transform:translateY(-2px); background:rgba(5,150,105,0.15); }
+    .btn-ghost:hover { transform:translateY(-2px); background:rgba(99,102,241,0.15); }
 
     .icon-anim { display:inline-flex; align-items:center; justify-content:center; transition:transform 0.28s cubic-bezier(0.34,1.56,0.64,1); }
     .btn:hover .icon-anim { transform:scale(1.2) rotate(-8deg); }
 
     .social-icon { width:34px; height:34px; border-radius:8px; background:var(--bg-panel); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text-secondary); font-size:0.85rem; text-decoration:none; transition:background 0.2s,color 0.2s,transform 0.2s,border-color 0.2s; }
-    .social-icon:hover { background:rgba(5,150,105,0.15); color:var(--green-light); border-color:var(--border-green); transform:translateY(-3px); }
+    .social-icon:hover { background:rgba(99,102,241,0.15); color:var(--green-light); border-color:var(--border-green); transform:translateY(-3px); }
 
     .divider { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); }
 
@@ -109,11 +109,11 @@
       box-shadow: 0 0 8px var(--green-light);
     }
 
-    .spinner { width:20px; height:20px; border:2.5px solid rgba(5,150,105,0.25); border-top-color:var(--green-light); border-radius:50%; animation:spin 0.8s linear infinite; }
+    .spinner { width:20px; height:20px; border:2.5px solid rgba(99,102,241,0.25); border-top-color:var(--green-light); border-radius:50%; animation:spin 0.8s linear infinite; }
     @keyframes spin { to{transform:rotate(360deg);} }
 
     /* Guide steps */
-    .guide-step { display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:10px; background:rgba(5,150,105,0.05); border:1px solid rgba(5,150,105,0.12); }
+    .guide-step { display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:10px; background:rgba(99,102,241,0.05); border:1px solid rgba(99,102,241,0.12); }
     .guide-num { width:24px; height:24px; border-radius:50%; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; flex-shrink:0; }
 
     /* Loading Page Overlay */
@@ -129,7 +129,7 @@
       width: 80px; height: 80px; border-radius: 20px;
       object-fit: cover;
       animation: pulseLogo 1.8s ease-in-out infinite;
-      box-shadow: 0 0 30px rgba(5,150,105,0.5);
+      box-shadow: 0 0 30px rgba(99,102,241,0.5);
     }
     @keyframes pulseLogo { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
     .loading-text {
@@ -138,7 +138,7 @@
     }
     .loading-spinner {
       margin-top: 16px; width: 28px; height: 28px;
-      border: 3px solid rgba(5,150,105,0.2);
+      border: 3px solid rgba(99,102,241,0.2);
       border-top-color: var(--green-light);
       border-radius: 50%; animation: spin 0.8s linear infinite;
     }
@@ -150,6 +150,62 @@
     [data-delay="1"] { transition-delay:0.1s; }
     [data-delay="2"] { transition-delay:0.2s; }
   </style>
+  <style id="amon-theme-override">
+    :root {
+      --bg-primary:   #050814;
+      --bg-secondary: rgba(15,20,40,0.55);
+      --bg-panel:     rgba(20,26,46,0.7);
+      --bg-input:     rgba(20,26,46,0.7);
+      --green:        #6366f1;
+      --green-light:  #a5b4fc;
+      --green-dark:   #312e81;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border:       rgba(148,163,184,0.18);
+      --border-green: rgba(99,102,241,0.45);
+      --teal:         #22d3ee;
+    }
+    body {
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,0.25), transparent 60%),
+                  radial-gradient(900px 500px at 100% 10%, rgba(34,211,238,0.18), transparent 60%),
+                  var(--bg-primary) !important;
+    }
+    body::before { display: none !important; }
+    .nav-bar { background: rgba(5,8,20,0.7) !important; backdrop-filter: blur(24px) !important; border-bottom: 1px solid var(--border) !important; }
+    .wa-card, .card, .stat-card, .step-item, .guide-step {
+      background: rgba(15,20,40,0.5) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.35) !important;
+    }
+    .wa-card:hover { transform: translateY(-8px) !important; border-color: var(--border-green) !important; box-shadow: 0 20px 50px rgba(99,102,241,0.25) !important; }
+    .btn, .btn-green, .btn-dark, .btn-outline, .btn-primary, .btn-ghost {
+      border-radius: 14px !important;
+      font-weight: 600 !important;
+    }
+    .btn-green, .btn-primary { background: linear-gradient(135deg, #6366f1, #22d3ee) !important; box-shadow: 0 6px 24px rgba(99,102,241,0.4) !important; border: none !important; }
+    .btn-green:hover, .btn-primary:hover { filter: brightness(1.1) !important; box-shadow: 0 10px 32px rgba(99,102,241,0.55) !important; }
+    .status-badge { background: rgba(99,102,241,0.12) !important; border-color: var(--border-green) !important; color: var(--green-light) !important; }
+    .step-num, .guide-num { background: linear-gradient(135deg,#6366f1,#22d3ee) !important; box-shadow: 0 0 14px rgba(99,102,241,0.5) !important; }
+    .card-icon { background: rgba(99,102,241,0.15) !important; border-color: var(--border-green) !important; border-radius: 14px !important; }
+    .card-icon i { color: var(--green-light) !important; }
+    .chat-bubble-out { background: rgba(99,102,241,0.18) !important; border-color: var(--border-green) !important; }
+    .marquee-wrap { background: linear-gradient(90deg,#312e81,#6366f1) !important; }
+    .social-icon:hover { background: rgba(99,102,241,0.2) !important; color: var(--green-light) !important; border-color: var(--border-green) !important; }
+    .sidebar-link:hover { background: rgba(99,102,241,0.12) !important; border-color: var(--border-green) !important; color: var(--green-light) !important; }
+    .footer-link:hover { color: var(--green-light) !important; }
+    input:focus, .input-field:focus { border-color: var(--green) !important; box-shadow: 0 0 0 3px rgba(99,102,241,0.2) !important; }
+    .code-display { color: var(--green-light) !important; }
+    .copy-btn { background: rgba(99,102,241,0.12) !important; border-color: var(--border-green) !important; color: var(--green-light) !important; }
+    .loading-logo { box-shadow: 0 0 40px rgba(99,102,241,0.6) !important; }
+    .loading-text { color: var(--green-light) !important; }
+    .loading-spinner { border-top-color: var(--green-light) !important; }
+    .qr-corner { border-color: var(--green-light) !important; }
+    .qr-scan-line { background: linear-gradient(90deg, transparent, var(--green-light), transparent) !important; box-shadow: 0 0 8px var(--green-light) !important; }
+  </style>
+
 </head>
 <body>
   <!-- Loading Page -->
@@ -159,14 +215,14 @@
     <div class="loading-spinner"></div>
   </div>
 
-  <div class="blob" style="width:380px;height:380px;top:-100px;left:-80px;background:rgba(5,150,105,0.1);animation:floaty 16s ease-in-out infinite;"></div>
-  <div class="blob" style="width:300px;height:300px;bottom:10%;right:-60px;background:rgba(6,78,59,0.07);animation:floaty 20s ease-in-out 5s infinite;"></div>
+  <div class="blob" style="width:380px;height:380px;top:-100px;left:-80px;background:rgba(99,102,241,0.1);animation:floaty 16s ease-in-out infinite;"></div>
+  <div class="blob" style="width:300px;height:300px;bottom:10%;right:-60px;background:rgba(49,46,129,0.07);animation:floaty 20s ease-in-out 5s infinite;"></div>
 
   <nav class="nav-bar sticky top-0 z-50">
     <div class="max-w-6xl mx-auto px-5 h-14 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3 no-underline">
         <div class="flex items-center gap-1.5">
-          <img src="/amon-xmd.jpg" alt="AMON-XMD" class="w-8 h-8 rounded-xl object-cover" style="box-shadow:0 0 10px rgba(5,150,105,0.35);" onerror="this.style.display='none'">
+          <img src="/amon-xmd.jpg" alt="AMON-XMD" class="w-8 h-8 rounded-xl object-cover" style="box-shadow:0 0 10px rgba(99,102,241,0.35);" onerror="this.style.display='none'">
         </div>
         <div class="flex flex-col leading-none">
           <span class="text-sm font-bold" style="color:var(--text-primary)">AMON-XMD</span>
@@ -203,7 +259,7 @@
     <div class="px-3 flex-1 space-y-1">
       <a href="/" class="sidebar-link"><i class="fas fa-house"></i> Home</a>
       <a href="/pair" class="sidebar-link"><i class="fas fa-link"></i> Pair Code</a>
-      <a href="/qr" class="sidebar-link" style="background:rgba(5,150,105,0.1);border-color:var(--border-green);color:var(--green-light);"><i class="fas fa-qrcode"></i> QR Code</a>
+      <a href="/qr" class="sidebar-link" style="background:rgba(99,102,241,0.1);border-color:var(--border-green);color:var(--green-light);"><i class="fas fa-qrcode"></i> QR Code</a>
       <a href="https://github.com/amondev254/AMON-XMD" target="_blank" class="sidebar-link"><i class="fab fa-github"></i> GitHub Repo</a>
       <a href="https://whatsapp.com/channel/0029VbDyZnG7NoZzRQbTHY0z" target="_blank" class="sidebar-link"><i class="fab fa-whatsapp"></i> WA Channel</a>
       <a href="https://t.me/Demon_lord_dev" target="_blank" class="sidebar-link"><i class="fab fa-telegram"></i> Telegram</a>
@@ -224,9 +280,9 @@
                 <img src="/amon-xmd.jpg"
                   alt="AMON-XMD"
                   class="w-16 h-16 rounded-2xl object-cover"
-                  style="box-shadow:0 0 20px rgba(5,150,105,0.4);border:2px solid var(--border-green);"
+                  style="box-shadow:0 0 20px rgba(99,102,241,0.4);border:2px solid var(--border-green);"
                   onerror="this.style.display='none'">
-                <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:var(--green);box-shadow:0 0 20px rgba(5,150,105,0.35);">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:var(--green);box-shadow:0 0 20px rgba(99,102,241,0.35);">
                   <i class="fas fa-qrcode" style="color:#fff;font-size:1.2rem;"></i>
                 </div>
               </div>
@@ -262,7 +318,7 @@
           </div>
 
           <!-- How to link guide -->
-          <div class="mt-6 rounded-xl p-4" style="background:rgba(5,150,105,0.05);border:1px solid rgba(5,150,105,0.15);">
+          <div class="mt-6 rounded-xl p-4" style="background:rgba(99,102,241,0.05);border:1px solid rgba(99,102,241,0.15);">
             <p class="text-xs font-semibold mb-3 flex items-center gap-2" style="color:var(--green-light);">
               <i class="fas fa-circle-info"></i> How to link with QR code
             </p>

@@ -60,7 +60,7 @@ router.get('/session', async (req, res) => {
                                 <title>AMON-XMD | QR CODE</title>
                                 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
                                 <link rel="preconnect" href="https://fonts.googleapis.com">
-                                <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+                                <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
                                 <style>
                                     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
                                     body {
@@ -68,8 +68,8 @@ router.get('/session', async (req, res) => {
                                         justify-content: center;
                                         align-items: center;
                                         min-height: 100vh;
-                                        background: #061a12; /* Dark Green Background */
-                                        font-family: 'Inter', sans-serif;
+                                        background: #050814; /* Dark Green Background */
+                                        font-family: 'Space Grotesk', sans-serif;
                                         color: #f1f1f1;
                                         padding: 20px;
                                     }
@@ -81,15 +81,15 @@ router.get('/session', async (req, res) => {
                                     .logo-ring {
                                         width: 64px; height: 64px;
                                         border-radius: 50%;
-                                        background: linear-gradient(135deg, #0a3d2a, #0a4d34);
+                                        background: linear-gradient(135deg, #6366f1, #818cf8);
                                         display: flex; align-items: center; justify-content: center;
                                         margin: 0 auto 16px;
-                                        box-shadow: 0 0 0 8px rgba(10,61,42,0.12), 0 0 30px rgba(10,61,42,0.3);
+                                        box-shadow: 0 0 0 8px rgba(99,102,241,0.12), 0 0 30px rgba(99,102,241,0.3);
                                     }
                                     .logo-ring svg { width: 30px; height: 30px; fill: #fff; }
                                     h1 {
                                         font-size: 1.4rem; font-weight: 800;
-                                        background: linear-gradient(135deg, #0a3d2a, #0a4d34);
+                                        background: linear-gradient(135deg, #6366f1, #818cf8);
                                         -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
                                         margin-bottom: 6px;
                                     }
@@ -105,30 +105,30 @@ router.get('/session', async (req, res) => {
                                     .qr-wrap img {
                                         width: 260px; height: 260px;
                                         border-radius: 12px;
-                                        border: 3px solid rgba(10,61,42,0.25);
+                                        border: 3px solid rgba(99,102,241,0.25);
                                         animation: pulse 2s infinite;
                                     }
                                     @keyframes pulse {
-                                        0%,100% { box-shadow: 0 0 0 0 rgba(10,61,42,0.4); }
-                                        50% { box-shadow: 0 0 0 12px rgba(10,61,42,0); }
+                                        0%,100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.4); }
+                                        50% { box-shadow: 0 0 0 12px rgba(99,102,241,0); }
                                     }
                                     .badge {
                                         display: inline-flex; align-items: center; gap: 6px;
-                                        background: rgba(10,61,42,0.1); border: 1px solid rgba(10,61,42,0.2);
+                                        background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2);
                                         border-radius: 999px; padding: 4px 14px;
-                                        font-size: 0.72rem; font-weight: 600; color: #0a4d34;
+                                        font-size: 0.72rem; font-weight: 600; color: #818cf8;
                                         margin-bottom: 24px;
                                     }
-                                    .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+                                    .dot { width: 6px; height: 6px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 6px #22d3ee; }
                                     .back-btn {
                                         display: inline-flex; align-items: center; gap: 8px;
                                         padding: 10px 24px; border-radius: 12px;
-                                        background: linear-gradient(135deg, #0a3d2a, #0a4d34);
+                                        background: linear-gradient(135deg, #6366f1, #818cf8);
                                         color: #fff; font-weight: 600; font-size: 0.82rem;
                                         text-decoration: none; border: none; cursor: pointer;
                                         transition: transform 0.18s, box-shadow 0.18s;
                                     }
-                                    .back-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,61,42,0.4); }
+                                    .back-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,102,241,0.4); }
                                     @media (max-width: 480px) { .qr-wrap img { width: 220px; height: 220px; } }
                                 </style>
                             </head>
