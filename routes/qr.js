@@ -18,7 +18,9 @@ const {
     delay
 } = require("@whiskeysockets/baileys");
 
-const sessionDir = path.join(__dirname, "session");
+const sessionDir = process.env.VERCEL
+    ? path.join("/tmp", "session")
+    : path.join(__dirname, "session");
 const WA_WEB_VERSION = [2, 3000, 1056653580];
 
 router.get('/session', async (req, res) => {

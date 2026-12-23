@@ -60,11 +60,14 @@ app.get("/health", (req, res) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(
-        `\nAMON-XMD Session Server Running on http://localhost:${PORT}`,
-    );
-    init(config);
-});
+init(config);
+
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(
+            `\nAMON-XMD Session Server Running on http://localhost:${PORT}`,
+        );
+    });
+}
 
 module.exports = app;
