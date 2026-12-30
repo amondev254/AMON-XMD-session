@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMON-XMD | Verify Fork</title>
+  <meta name="description" content="Verify your AMON-XMD fork to unlock the session generator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-primary: #020d08;
+      --bg-secondary: #051a10;
+      --bg-panel: #07221a;
+      --green: #00e676;
+      --green-light: #69f0ae;
+      --green-dark: #006b3c;
+      --text-primary: #e8f5e9;
+      --text-secondary: #9bb8a6;
+      --border-green: rgba(0,230,118,0.4);
+      --mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 0%, #07281a 0%, var(--bg-primary) 55%);
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(7,34,26,0.92);
+      border: 1px solid var(--border-green);
+      border-radius: 18px;
+      padding: 32px 26px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,230,118,0.06) inset;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border-green); }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; }
+    .brand p { font-family: var(--mono); font-size: 0.7rem; color: var(--green-light); letter-spacing: 0.14em; text-transform: uppercase; }
+    h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
+    .sub { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; margin-bottom: 22px; }
+    .steps { display: grid; gap: 10px; margin-bottom: 22px; }
+    .step {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: rgba(0,230,118,0.05);
+      border: 1px solid rgba(0,230,118,0.18);
+      border-radius: 12px; padding: 12px 14px;
+    }
+    .num {
+      flex: 0 0 24px; height: 24px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--green-dark); color: var(--green-light);
+      font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+    }
+    .step p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; }
+    .step b { color: var(--text-primary); }
+    label { display: block; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green-light); margin-bottom: 8px; }
+    input {
+      width: 100%; padding: 14px 16px; border-radius: 12px;
+      border: 1px solid var(--border-green); background: var(--bg-secondary);
+      color: var(--text-primary); font-family: var(--mono); font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0,230,118,0.15); }
+    button, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px 18px; margin-top: 14px;
+      border-radius: 12px; border: 1px solid var(--green);
+      background: var(--green); color: #02140c;
+      font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 0.95rem;
+      cursor: pointer; text-decoration: none;
+    }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .btn-outline { background: transparent; color: var(--green-light); }
+    .msg { display: none; margin-top: 16px; padding: 12px 14px; border-radius: 12px; font-size: 0.88rem; line-height: 1.5; }
+    .msg.show { display: block; }
+    .msg.err { background: rgba(255,82,82,0.12); border: 1px solid rgba(255,82,82,0.4); color: #ff9c9c; }
+    .msg.ok { background: rgba(0,230,118,0.12); border: 1px solid var(--border-green); color: var(--green-light); }
+    .foot { margin-top: 22px; text-align: center; font-size: 0.78rem; color: var(--text-secondary); }
+    .foot a { color: var(--green-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <img src="/amon-xmd.jpg" alt="AMON-XMD" onerror="this.style.display='none'">
+      <div>
+        <h1>AMON-XMD</h1>
+        <p>Session Generator</p>
+      </div>
+    </div>
+
+    <h2>Verify your fork first</h2>
+    <p class="sub">The session generator is locked. Fork AMON-XMD, then verify your GitHub username to unlock the Pair Code and QR Code pages.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <p><b>Fork AMON-XMD</b> on your GitHub account: <a href="https://github.com/amondev254/AMON-XMD/fork" target="_blank" rel="noopener" style="color:var(--green-light)">amondev254/AMON-XMD</a></p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <p>Enter your <b>GitHub username</b> below. Use the account that owns the fork.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <p>We check that <b>your-username/AMON-XMD</b> is a fork of <b>amondev254/AMON-XMD</b>. Then the lock opens.</p>
+      </div>
+    </div>
+
+    <div id="formBox">
+      <label for="username">GitHub username</label>
+      <input id="username" type="text" placeholder="your-github-username" autocomplete="username" autocapitalize="none" spellcheck="false">
+      <button id="verifyBtn"><i class="fas fa-shield-halved"></i> <span id="btnText">Verify Fork</span></button>
+      <div id="msg" class="msg"></div>
+    </div>
+
+    <div id="doneBox" style="display:none">
+      <div id="doneMsg" class="msg ok show"></div>
+      <a id="continueBtn" class="btn" href="/pair"><i class="fas fa-link"></i> Continue to Pair Code</a>
+      <a class="btn btn-outline" href="/qr"><i class="fas fa-qrcode"></i> Continue to QR Code</a>
+    </div>
+
+    <p class="foot">Only pair a WhatsApp account that you own. <a href="https://github.com/amondev254/AMON-XMD" target="_blank" rel="noopener">GitHub</a></p>
+  </main>
+
+  <script>
+    const input = document.getElementById('username');
+    const btn = document.getElementById('verifyBtn');
+    const btnText = document.getElementById('btnText');
+    const msg = document.getElementById('msg');
+    const formBox = document.getElementById('formBox');
+    const doneBox = document.getElementById('doneBox');
+    const doneMsg = document.getElementById('doneMsg');
+    const continueBtn = document.getElementById('continueBtn');
+
+    const params = new URLSearchParams(location.search);
+    let next = params.get('next') || '/pair';
+    if (!next.startsWith('/') || next.startsWith('//')) next = '/pair';
+
+    function showError(text) {
+      msg.textContent = text;
+      msg.className = 'msg err show';
+    }
+
+    function showDone(username) {
+      formBox.style.display = 'none';
+      doneBox.style.display = 'block';
+      doneMsg.textContent = 'Fork verified for @' + username + '. The lock is open for 30 days.';
+      continueBtn.href = next;
+      continueBtn.innerHTML = '<i class="fas fa-arrow-right"></i> Continue';
+    }
+
+    async function checkMe() {
+      try {
+        const r = await fetch('/api/verify/me');
+        const data = await r.json();
+        if (data.verified) showDone(data.username);
+      } catch (e) {}
+    }
+
+    async function verify() {
+      const username = input.value.trim();
+      if (!username) { showError('Enter your GitHub username first.'); return; }
+      msg.className = 'msg';
+      btn.disabled = true;
+      btnText.textContent = 'Checking GitHub...';
+      try {
+        const r = await fetch('/api/verify?username=' + encodeURIComponent(username));
+        const data = await r.json();
+        if (!r.ok || !data.ok) {
+          showError(data.message || 'Verification failed. Try again.');
+          return;
+        }
+        showDone(data.username);
+      } catch (e) {
+        showError('Connection error. Check your network and try again.');
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Verify Fork';
+      }
+    }
+
+    btn.addEventListener('click', verify);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') verify(); });
+    checkMe();
+  </script>
+</body>
+</html>
